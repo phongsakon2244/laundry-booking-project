@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧺 ระบบจองคิวเครื่องซักผ้าและอบผ้า</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🧺 ระบบจองคิวเครื่องซักผ้า/อบผ้า</h1>
+    </header>
+
+    <section id="booking-form" class="card">
+        <h2>🗓️ จองคิวใหม่</h2>
+        <label for="user">ชื่อผู้จอง:</label>
+        <input type="text" id="user" required value="Guest"><br>
+        
+        <label for="machine">เครื่อง:</label>
+        <select id="machine" required>
+            <option value="W1">เครื่องซักผ้า W1</option>
+            <option value="W2">เครื่องซักผ้า W2</option>
+            <option value="D1">เครื่องอบผ้า D1</option>
+        </select><br>
+        
+        <label for="datetime">วันที่และเวลาเริ่มที่ต้องการ:</label>
+        <input type="datetime-local" id="datetime" required><br>
+        
+        <button onclick="submitBooking()">ยืนยันการจอง</button>
+        <p id="booking-status" class="message"></p>
+    </section>
+
+    <section id="queue-list" class="card">
+        <h2>⏱️ คิวที่กำลังรอ (จัดเรียงตามเวลาที่ต้องการเร็วที่สุด)</h2>
+        <ul id="current-queue">
+            <li>... กำลังโหลดคิว ...</li>
+        </ul>
+        <div class="actions">
+            <button onclick="fetchQueue()">🔄 รีเฟรชคิว</button>
+            <button onclick="processNextJob()" class="admin-btn">▶️ เริ่มใช้งานเครื่องถัดไป (สำหรับ Admin)</button>
+        </div>
+    </section>
+    
+    <hr>
+
+    <section id="active-list" class="card">
+        <h2>🛠️ รายชื่อที่กำลังใช้งาน (10 นาทีต่อคิว)</h2>
+        <ul id="current-active-jobs">
+            <li>... กำลังโหลดสถานะ ...</li>
+        </ul>
+        <p id="active-status-message" style="font-size: 0.9em; color: #6c757d;"></p>
+    </section>
+
+    <script src="app.js"></script>
+    <script>
+        // Set default datetime to 1 hour from now for easy testing
+        document.addEventListener('DOMContentLoaded', () => {
+            const now = new Date();
+            // Set default time to 1 hour from now
+            now.setHours(now.getHours() + 1); 
+            const offset = now.getTimezoneOffset() * 60000; 
+            const localTime = new Date(now.getTime() - offset).toISOString().slice(0, 16);
+            document.getElementById('datetime').value = localTime;
+
+            fetchQueue();
+            fetchActiveJobs();
+        });
+    </script>
+</body>
+</html>

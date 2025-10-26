@@ -1,0 +1,132 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    background-color: #007bff;
+    color: white;
+    padding: 20px;
+    width: 100%;
+    max-width: 800px;
+    border-radius: 8px 8px 0 0;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card {
+    background: white;
+    padding: 20px 30px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 800px;
+}
+
+h2 {
+    color: #007bff;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input[type="text"], input[type="datetime-local"], select {
+    width: calc(100% - 22px);
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+.admin-btn {
+    background-color: #dc3545;
+}
+
+.admin-btn:hover {
+    background-color: #c82333;
+}
+
+.actions button {
+    margin-right: 10px;
+}
+
+/* Queue List Styles */
+#current-queue {
+    list-style-type: none;
+    padding: 0;
+}
+
+#current-queue li {
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-left: 5px solid #007bff;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+#current-queue li:nth-child(1) {
+    background-color: #e6f7ff; 
+    border-left-color: #ffc107;
+    font-size: 1.1em;
+}
+
+/* Active Jobs List Styles */
+#current-active-jobs li {
+    background: #fff8e6;
+    border: 1px solid #ffe0b2;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-left: 5px solid #ff9800; 
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.message[style*="green"] {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.message[style*="red"] {
+    background-color: #f8d7da;
+    color: #721c24;
+}
